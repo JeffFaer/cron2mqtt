@@ -1,4 +1,4 @@
-module github.com/JeffreyFalgout/cron2mqtt
+module github.com/JeffFaer/cron2mqtt
 
 go 1.25.0
 
