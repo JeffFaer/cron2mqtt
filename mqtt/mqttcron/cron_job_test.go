@@ -5,9 +5,9 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/JeffreyFalgout/cron2mqtt/cron"
-	"github.com/JeffreyFalgout/cron2mqtt/mqtt"
-	"github.com/JeffreyFalgout/cron2mqtt/mqtt/mqttfake"
+	"github.com/JeffFaer/cron2mqtt/cron"
+	"github.com/JeffFaer/cron2mqtt/mqtt"
+	"github.com/JeffFaer/cron2mqtt/mqtt/mqttfake"
 )
 
 func TestPluginInit(t *testing.T) {

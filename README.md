@@ -29,7 +29,7 @@ It's currently setup so that it integrates well with Home Assistant.
 ## Installation
 
 ```bash
-$ go install github.com/JeffreyFalgout/cron2mqtt
+$ go install github.com/JeffFaer/cron2mqtt
 ```
 
 ## Commands

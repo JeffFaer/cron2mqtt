@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/JeffreyFalgout/cron2mqtt/mqtt/mqttfake"
+	"github.com/JeffFaer/cron2mqtt/mqtt/mqttfake"
 )
 
 func TestSubscribe(t *testing.T) {

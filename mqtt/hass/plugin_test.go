@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/JeffreyFalgout/cron2mqtt/cron"
+	"github.com/JeffFaer/cron2mqtt/cron"
 )
 
 func TestCommandName(t *testing.T) {

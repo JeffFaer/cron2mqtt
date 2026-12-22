@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/JeffreyFalgout/cron2mqtt/cmd"
+	"github.com/JeffFaer/cron2mqtt/cmd"
 )
 
 func main() {

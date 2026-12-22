@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/JeffreyFalgout/cron2mqtt/cron"
-	"github.com/JeffreyFalgout/cron2mqtt/mqtt"
+	"github.com/JeffFaer/cron2mqtt/cron"
+	"github.com/JeffFaer/cron2mqtt/mqtt"
 	"github.com/rs/zerolog/log"
 )
 

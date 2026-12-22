@@ -10,9 +10,9 @@ import (
 
 	"go.uber.org/multierr"
 
-	"github.com/JeffreyFalgout/cron2mqtt/exec"
-	"github.com/JeffreyFalgout/cron2mqtt/mqtt"
-	"github.com/JeffreyFalgout/cron2mqtt/new"
+	"github.com/JeffFaer/cron2mqtt/exec"
+	"github.com/JeffFaer/cron2mqtt/mqtt"
+	"github.com/JeffFaer/cron2mqtt/new"
 )
 
 // Plugin provides hooks to customize the CronJob's behavior.

@@ -10,11 +10,11 @@ import (
 	"github.com/rs/zerolog"
 	"github.com/spf13/cobra"
 
-	"github.com/JeffreyFalgout/cron2mqtt/exec"
-	"github.com/JeffreyFalgout/cron2mqtt/logutil"
-	"github.com/JeffreyFalgout/cron2mqtt/mqtt"
-	"github.com/JeffreyFalgout/cron2mqtt/mqtt/hass"
-	"github.com/JeffreyFalgout/cron2mqtt/mqtt/mqttcron"
+	"github.com/JeffFaer/cron2mqtt/exec"
+	"github.com/JeffFaer/cron2mqtt/logutil"
+	"github.com/JeffFaer/cron2mqtt/mqtt"
+	"github.com/JeffFaer/cron2mqtt/mqtt/hass"
+	"github.com/JeffFaer/cron2mqtt/mqtt/mqttcron"
 )
 
 func init() {

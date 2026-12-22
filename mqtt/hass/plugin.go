@@ -8,9 +8,9 @@ import (
 
 	"github.com/kballard/go-shellquote"
 
-	"github.com/JeffreyFalgout/cron2mqtt/cron"
-	"github.com/JeffreyFalgout/cron2mqtt/mqtt"
-	"github.com/JeffreyFalgout/cron2mqtt/mqtt/mqttcron"
+	"github.com/JeffFaer/cron2mqtt/cron"
+	"github.com/JeffFaer/cron2mqtt/mqtt"
+	"github.com/JeffFaer/cron2mqtt/mqtt/mqttcron"
 )
 
 const (

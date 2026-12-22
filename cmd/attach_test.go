@@ -3,7 +3,7 @@ package cmd
 import (
 	"testing"
 
-	"github.com/JeffreyFalgout/cron2mqtt/cron"
+	"github.com/JeffFaer/cron2mqtt/cron"
 	"github.com/google/go-cmp/cmp"
 )
 

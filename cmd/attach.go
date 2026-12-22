@@ -11,8 +11,8 @@ import (
 	"github.com/kballard/go-shellquote"
 	"github.com/spf13/cobra"
 
-	"github.com/JeffreyFalgout/cron2mqtt/cron"
-	"github.com/JeffreyFalgout/cron2mqtt/mqtt/mqttcron"
+	"github.com/JeffFaer/cron2mqtt/cron"
+	"github.com/JeffFaer/cron2mqtt/mqtt/mqttcron"
 )
 
 var (

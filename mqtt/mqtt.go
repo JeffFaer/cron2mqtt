@@ -13,7 +13,7 @@ import (
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 
-	"github.com/JeffreyFalgout/cron2mqtt/logutil"
+	"github.com/JeffFaer/cron2mqtt/logutil"
 )
 
 // Config configures how a Client connects to an MQTT broker.

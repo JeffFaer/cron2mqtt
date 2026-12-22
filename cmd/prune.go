@@ -13,11 +13,11 @@ import (
 	"github.com/rs/zerolog/log"
 	"github.com/spf13/cobra"
 
-	"github.com/JeffreyFalgout/cron2mqtt/cron"
-	"github.com/JeffreyFalgout/cron2mqtt/logutil"
-	"github.com/JeffreyFalgout/cron2mqtt/mqtt"
-	"github.com/JeffreyFalgout/cron2mqtt/mqtt/hass"
-	"github.com/JeffreyFalgout/cron2mqtt/mqtt/mqttcron"
+	"github.com/JeffFaer/cron2mqtt/cron"
+	"github.com/JeffFaer/cron2mqtt/logutil"
+	"github.com/JeffFaer/cron2mqtt/mqtt"
+	"github.com/JeffFaer/cron2mqtt/mqtt/hass"
+	"github.com/JeffFaer/cron2mqtt/mqtt/mqttcron"
 )
 
 func init() {

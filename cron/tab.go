@@ -10,7 +10,7 @@ import (
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 
-	"github.com/JeffreyFalgout/cron2mqtt/logutil"
+	"github.com/JeffFaer/cron2mqtt/logutil"
 )
 
 // Tab represents a crontab that exists somewhere.

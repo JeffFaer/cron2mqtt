@@ -19,10 +19,10 @@ import (
 	"github.com/rs/zerolog/log"
 	"go.uber.org/multierr"
 
-	"github.com/JeffreyFalgout/cron2mqtt/cron"
-	"github.com/JeffreyFalgout/cron2mqtt/exec"
-	"github.com/JeffreyFalgout/cron2mqtt/logutil"
-	"github.com/JeffreyFalgout/cron2mqtt/mqtt"
+	"github.com/JeffFaer/cron2mqtt/cron"
+	"github.com/JeffFaer/cron2mqtt/exec"
+	"github.com/JeffFaer/cron2mqtt/logutil"
+	"github.com/JeffFaer/cron2mqtt/mqtt"
 )
 
 const (

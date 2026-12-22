@@ -8,7 +8,7 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 
-	"github.com/JeffreyFalgout/cron2mqtt/new"
+	"github.com/JeffFaer/cron2mqtt/new"
 )
 
 func TestBinarySensor(t *testing.T) {

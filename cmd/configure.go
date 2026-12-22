@@ -11,8 +11,8 @@ import (
 	"github.com/spf13/viper"
 	"golang.org/x/term"
 
-	"github.com/JeffreyFalgout/cron2mqtt/logutil"
-	"github.com/JeffreyFalgout/cron2mqtt/mqtt"
+	"github.com/JeffFaer/cron2mqtt/logutil"
+	"github.com/JeffFaer/cron2mqtt/mqtt"
 )
 
 func init() {
