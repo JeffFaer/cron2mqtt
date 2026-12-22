@@ -19,7 +19,7 @@ import (
 
 func init() {
 	rootCmd.AddCommand(&cobra.Command{
-		Use:   "exec",
+		Use:   "exec [id] [cmd...]",
 		Short: "Executes a command, and publishes its results to MQTT.",
 		Args:  cobra.MinimumNArgs(2),
 		RunE: func(cmd *cobra.Command, args []string) error {
