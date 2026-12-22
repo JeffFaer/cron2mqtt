@@ -2,8 +2,29 @@ package hass
 
 import (
 	"encoding/json"
+	"runtime/debug"
 	"time"
 )
+
+var origin = originConfig{
+	Name:       "cron2mqtt",
+	SwVersion:  buildVersion(),
+	SupportURL: "https://github.com/JeffFaer/cron2mqtt",
+}
+
+func buildVersion() string {
+	bi, ok := debug.ReadBuildInfo()
+	if !ok {
+		return "unknown"
+	}
+	if bi.Main.Version != "" {
+		return bi.Main.Version
+	}
+	if bi.Main.Sum != "" {
+		return bi.Main.Sum
+	}
+	return "unknown"
+}
 
 type common struct {
 	BaseTopic       string `json:"~"`
@@ -12,6 +33,7 @@ type common struct {
 	AttributesTopic string `json:"json_attributes_topic"`
 
 	Device   deviceConfig `json:"device"`
+	Origin   originConfig `json:"origin"`
 	UniqueID string       `json:"unique_id"`
 	ObjectID string       `json:"object_id"`
 	Name     string       `json:"name"`
@@ -38,8 +60,15 @@ func (s *seconds) UnmarshalJSON(b []byte) error {
 }
 
 type deviceConfig struct {
-	Name        string   `json:"name"`
-	Identifiers []string `json:"identifiers"`
+	Name        string        `json:"name"`
+	Identifiers []string      `json:"identifiers"`
+	ChildDevice *deviceConfig `json:"child_device,omitempty"`
+}
+
+type originConfig struct {
+	Name       string `json:"name"`
+	SwVersion  string `json:"sw_version"`
+	SupportURL string `json:"support_url"`
 }
 
 type binarySensor struct {
@@ -414,13 +443,13 @@ var (
 	}
 )
 
-func marshalAbbreviatedJSON(v interface{}) ([]byte, error) {
+func marshalAbbreviatedJSON(v any) ([]byte, error) {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return nil, err
 	}
 
-	var m map[string]interface{}
+	var m map[string]any
 	if err := json.Unmarshal(b, &m); err != nil {
 		return nil, err
 	}
@@ -429,8 +458,8 @@ func marshalAbbreviatedJSON(v interface{}) ([]byte, error) {
 	return json.Marshal(m)
 }
 
-func unmarshalAbbreviatedJSON(b []byte, v interface{}) error {
-	var m map[string]interface{}
+func unmarshalAbbreviatedJSON(b []byte, v any) error {
+	var m map[string]any
 	if err := json.Unmarshal(b, &m); err != nil {
 		return err
 	}

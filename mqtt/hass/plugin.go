@@ -67,10 +67,13 @@ func (p *Plugin) OnCreate(cj *mqttcron.CronJob, pub mqttcron.Publisher) error {
 	}
 
 	dev := deviceConfig{
-		Name:        d.Hostname,
-		Identifiers: []string{d.ID},
+		Name:        fmt.Sprintf("%s@%s", d.User.Username, d.Hostname),
+		Identifiers: []string{fmt.Sprintf("%s@%s", d.User.Uid, d.ID)},
+		ChildDevice: &deviceConfig{
+			Name:        commandName(cj.ID(), cj.Command),
+			Identifiers: []string{cj.ID()},
+		},
 	}
-	name := fmt.Sprintf("[%s@%s] %s", d.User.Username, d.Hostname, commandName(cj.ID(), cj.Command))
 	problemConf := binarySensor{
 		common: common{
 			BaseTopic:       cp.ResultsTopic,
@@ -79,9 +82,10 @@ func (p *Plugin) OnCreate(cj *mqttcron.CronJob, pub mqttcron.Publisher) error {
 			AttributesTopic: "~",
 
 			Device:   dev,
+			Origin:   origin,
 			UniqueID: cj.ID(),
 			ObjectID: "cron_job_" + cj.ID(),
-			Name:     name,
+			Name:     "Status",
 
 			Icon: "mdi:robot",
 		},
@@ -99,9 +103,10 @@ func (p *Plugin) OnCreate(cj *mqttcron.CronJob, pub mqttcron.Publisher) error {
 			AttributesTopic: "~",
 
 			Device:   dev,
+			Origin:   origin,
 			UniqueID: cj.ID() + "_duration",
 			ObjectID: fmt.Sprintf("cron_job_%s_duration", cj.ID()),
-			Name:     "duration of " + name,
+			Name:     "Duration",
 
 			Icon: "mdi:timer",
 		},
