@@ -27,8 +27,9 @@ type Plugin struct {
 	mqttcron.NopPlugin
 	discoveryPrefix string
 
-	problemConfigTopic  string
-	durationConfigTopic string
+	problemConfigTopic           string
+	durationConfigTopic          string
+	nextExecutionTimeConfigTopic string
 }
 
 func NewPlugin() mqttcron.Plugin {
@@ -51,8 +52,10 @@ func (p *Plugin) Init(cj *mqttcron.CronJob, reg mqttcron.TopicRegister) error {
 	//   - stdout/stderr size?
 	p.problemConfigTopic = fmt.Sprintf("%s/binary_sensor/%s/%s/config", p.discoveryPrefix, nodeID, cj.ID())
 	p.durationConfigTopic = fmt.Sprintf("%s/sensor/%s/%s_duration/config", p.discoveryPrefix, nodeID, cj.ID())
+	p.nextExecutionTimeConfigTopic = fmt.Sprintf("%s/sensor/%s/%s_next_exectuion_time/config", p.discoveryPrefix, nodeID, cj.ID())
 	reg.RegisterTopic(p.problemConfigTopic, mqtt.Retain)
 	reg.RegisterTopic(p.durationConfigTopic, mqtt.Retain)
+	reg.RegisterTopic(p.nextExecutionTimeConfigTopic, mqtt.Retain)
 	return nil
 }
 
@@ -115,10 +118,30 @@ func (p *Plugin) OnCreate(cj *mqttcron.CronJob, pub mqttcron.Publisher) error {
 		UnitOfMeasurement: units.milliseconds,
 		StateClass:        stateClasses.measurement,
 	}
+	nextExecutionTimeConf := sensor{
+		common: common{
+			BaseTopic:       cp.MetadataTopic,
+			StateTopic:      "~",
+			ValueTemplate:   fmt.Sprintf("{{value_json.%s}}", mqttcron.NextExecutionTimeAttributeName),
+			AttributesTopic: "~",
+
+			Device:   dev,
+			Origin:   origin,
+			UniqueID: cj.ID() + "_next_execution_time",
+			ObjectID: fmt.Sprintf("cron_job_%s_next_execution_time", cj.ID()),
+			Name:     "Next Execution Time",
+
+			Icon:           "mdi:calendar-blank-outline",
+			EntityCategory: entityCategories.diagnostic,
+		},
+
+		DeviceClass: sensorDeviceClasses.timestamp,
+	}
 	if cj.Schedule != nil {
 		exp := seconds(expireAfter(cj.Schedule))
 		problemConf.ExpireAfter = &exp
 		durationConf.ExpireAfter = &exp
+		nextExecutionTimeConf.ExpireAfter = &exp
 	}
 	pc, err := json.Marshal(problemConf)
 	if err != nil {
@@ -128,9 +151,15 @@ func (p *Plugin) OnCreate(cj *mqttcron.CronJob, pub mqttcron.Publisher) error {
 	if err != nil {
 		return fmt.Errorf("could not marshal discovery config: %w", err)
 	}
+	nc, err := json.Marshal(nextExecutionTimeConf)
+	if err != nil {
+		return fmt.Errorf("could not marshal discovery config: %w", err)
+	}
 	return mqttcron.MultiPublish(
 		func() error { return pub.Publish(p.problemConfigTopic, mqtt.QoSExactlyOnce, mqtt.Retain, pc) },
-		func() error { return pub.Publish(p.durationConfigTopic, mqtt.QoSExactlyOnce, mqtt.Retain, dc) })
+		func() error { return pub.Publish(p.durationConfigTopic, mqtt.QoSExactlyOnce, mqtt.Retain, dc) },
+		func() error { return pub.Publish(p.nextExecutionTimeConfigTopic, mqtt.QoSExactlyOnce, mqtt.Retain, nc) },
+	)
 }
 
 func nodeID(d mqttcron.Device) (string, error) {

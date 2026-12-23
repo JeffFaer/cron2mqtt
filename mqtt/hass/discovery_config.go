@@ -38,8 +38,9 @@ type common struct {
 	ObjectID string       `json:"object_id"`
 	Name     string       `json:"name"`
 
-	DeviceClass string `json:"device_class"`
-	Icon        string `json:"icon"`
+	DeviceClass    string         `json:"device_class"`
+	EntityCategory entityCategory `json:"entity_category,omitempty"`
+	Icon           string         `json:"icon,omitempty"`
 
 	ExpireAfter *seconds `json:"expire_after,omitempty"`
 }
@@ -92,8 +93,8 @@ type sensor struct {
 	DeviceClass sensorDeviceClass `json:"device_class"`
 	common
 
-	UnitOfMeasurement unit       `json:"unit_of_measurement"`
-	StateClass        stateClass `json:"state_class"`
+	UnitOfMeasurement unit       `json:"unit_of_measurement,omitempty"`
+	StateClass        stateClass `json:"state_class,omitempty"`
 }
 
 func (s sensor) MarshalJSON() ([]byte, error) {
@@ -109,6 +110,7 @@ type binarySensorDeviceClass string
 type sensorDeviceClass string
 type unit string
 type stateClass string
+type entityCategory string
 
 var (
 	binarySensorDeviceClasses = struct {
@@ -440,6 +442,13 @@ var (
 		measurement:     "measurement",
 		total:           "total",
 		totalIncreasing: "total_increasing",
+	}
+	entityCategories = struct {
+		config     entityCategory
+		diagnostic entityCategory
+	}{
+		config:     "config",
+		diagnostic: "diagnostic",
 	}
 )
 

@@ -29,8 +29,8 @@ func (NopPlugin) OnCreate(*CronJob, Publisher) error                   { return 
 func (NopPlugin) PublishResult(*CronJob, Publisher, exec.Result) error { return nil }
 
 // TopicRegister lets Plugins declare that they would like to publish to a particular topic.
-//  - Only one plugin may publish to a particular topic.
-//  - You may only publish to a topic with mqtt.Retain if it is registered with mqtt.Retain. You are allowed to publish to a topic with mqtt.DoNotRetain even if it's registered with mqtt.Retain.
+//   - Only one plugin may publish to a particular topic.
+//   - You may only publish to a topic with mqtt.Retain if it is registered with mqtt.Retain. You are allowed to publish to a topic with mqtt.DoNotRetain even if it's registered with mqtt.Retain.
 type TopicRegister interface {
 	// RegisterSuffix registers a topic that is prefixed with the standard topic prefix for the cron job. The complete topic string is returned from this method. You may publish to this topic with mqtt.Retain if you wish.
 	RegisterSuffix(suffix string) string
@@ -45,8 +45,9 @@ type CorePlugin struct {
 }
 
 var (
-	ExitCodeAttributeName = loadAttributeName(results{}, "ExitCode")
-	DurationAttributeName = loadAttributeName(results{}, "Duration")
+	ExitCodeAttributeName          = loadAttributeName(results{}, "ExitCode")
+	DurationAttributeName          = loadAttributeName(results{}, "Duration")
+	NextExecutionTimeAttributeName = loadAttributeName(metadata{}, "NextExecutionTime")
 )
 
 func loadAttributeName(s any, f string) string {
@@ -142,7 +143,6 @@ func MultiPublish(fs ...func() error) error {
 	var wg sync.WaitGroup
 	wg.Add(len(fs))
 	for _, f := range fs {
-		f := f
 		go func() {
 			defer wg.Done()
 			errs <- f()
